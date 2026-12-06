@@ -16,7 +16,8 @@ URL=https://github.com/microsoft/DirectXShaderCompiler
 FULLNAME=dxc-${VERSION}.tar.xz
 OUTPUT=${ROOT}/${FULLNAME}
 S3OUTPUT=
-EXTRA_CMAKE_ARGS=
+# Newer GCC trips SPIRV-Tools -Werror=conversion warnings in its bundled hex_float.h
+EXTRA_CMAKE_ARGS="-DSPIRV_WERROR=OFF"
 if [[ $2 =~ ^s3:// ]]; then
     S3OUTPUT=$2
 else
@@ -40,7 +41,7 @@ if [[ "${REVISION}" == "${LAST_REVISION}" ]]; then
 fi
 
 if [[ "${VERSION}" == "1.8.2306-preview" ]]; then
-  EXTRA_CMAKE_ARGS="-DCMAKE_CXX_FLAGS=-fpermissive"
+  EXTRA_CMAKE_ARGS+=" -DCMAKE_CXX_FLAGS=-fpermissive"
 fi
 
 BUILD_DIR=$(pwd)/dxc/build
