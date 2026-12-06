@@ -16,7 +16,7 @@ URL=https://github.com/microsoft/DirectXShaderCompiler
 FULLNAME=dxc-${VERSION}.tar.xz
 OUTPUT=${ROOT}/${FULLNAME}
 S3OUTPUT=
-# Newer GCC trips SPIRV-Tools -Werror=conversion warnings in its bundled hex_float.h
+# The SPIRV-Tools bundled since 1.10.2611 fails -Werror=conversion on our GCC
 EXTRA_CMAKE_ARGS="-DSPIRV_WERROR=OFF"
 if [[ $2 =~ ^s3:// ]]; then
     S3OUTPUT=$2
