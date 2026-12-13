@@ -83,7 +83,7 @@ export XZ_DEFAULTS="-T 0"
 tar Jcf "${OUTPUT}" --transform "s,^./,./pahole-${VERSION}/," -C "${STAGING_DIR}" .
 
 if [[ -n "${S3OUTPUT}" ]]; then
-    aws s3 cp --storage-class REDUCED_REDUNDANCY "${OUTPUT}" "${S3OUTPUT}"
+    aws s3 cp "${OUTPUT}" "${S3OUTPUT}"
 fi
 
 echo "ce-build-status:OK"
