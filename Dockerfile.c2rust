@@ -1,4 +1,4 @@
-FROM ubuntu:20.04
+FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN dpkg --add-architecture i386
@@ -14,8 +14,8 @@ RUN apt update -y -q && apt upgrade -y -q && apt update -y -q && \
     llvm \
     patchelf \
     pkg-config \
-    python3.9 \
-    python3.9-venv \
+    python3.12 \
+    python3.12-venv \
     zlib1g-dev
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
@@ -34,7 +34,7 @@ RUN git clone https://github.com/compiler-explorer/infra /opt/compiler-explorer/
 RUN cd /opt/compiler-explorer/infra && make ce
 
 # the clang that c2rust will be built against and use
-ENV CLANG=19.1.0
+ENV CLANG=23.1.0
 
 RUN /opt/compiler-explorer/infra/bin/ce_install install "clang $CLANG"
 
