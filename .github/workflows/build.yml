@@ -39,6 +39,7 @@ jobs:
         - c2rust
         - miri
         - jakt
+        - oksolc
     steps:
     - name: Docker Setup Buildx
       uses: docker/setup-buildx-action@v3
