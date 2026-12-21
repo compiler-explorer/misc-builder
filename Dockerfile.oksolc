@@ -1,0 +1,23 @@
+FROM ubuntu:22.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt update -y -q && apt upgrade -y -q && apt update -y -q && \
+    apt install -y -q \
+    ca-certificates \
+    curl \
+    git \
+    xz-utils \
+    && \
+    rm -rf /var/lib/apt/lists/*
+
+ARG ZIG_VERSION=0.17.1
+RUN mkdir -p /opt/zig && \
+    curl -sSfL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
+    | tar Jxf - -C /opt/zig --strip-components=1
+ENV PATH="/opt/zig:${PATH}"
+
+RUN mkdir -p /root
+COPY oksolc /root/
+COPY common.sh /root/
+
+WORKDIR /root
