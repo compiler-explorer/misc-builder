@@ -13,7 +13,8 @@ LAST_REVISION="${3:-}"
 
 if [[ $VERSION == 'preview' ]]; then
     NAME="micropython-preview-$(date +%Y%m%d)"
-    REVISION="micropython-preview-$(git ls-remote "${URL}" HEAD | cut -f 1)"
+    COMMIT=$(git ls-remote "${URL}" HEAD | cut -f 1)
+    REVISION="micropython-preview-${COMMIT}"
 else
     NAME="micropython-${VERSION}"
     REVISION="${NAME}"
@@ -29,6 +30,8 @@ initialise "${REVISION}" "${OUTPUT}" "${LAST_REVISION}"
 
 if [[ $VERSION == 'preview' ]]; then
     git clone --depth 1 "${URL}" "${REPO}"
+    git -C "${REPO}" fetch --depth 1 origin "${COMMIT}"
+    git -C "${REPO}" checkout --quiet "${COMMIT}"
 else
     git clone --depth 1 "${URL}" -b "v${VERSION}" "${REPO}"
 fi;
