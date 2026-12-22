@@ -12,21 +12,26 @@ REPO=/tmp/micropython
 LAST_REVISION="${3:-}"
 
 if [[ $VERSION == 'preview' ]]; then
-    REVISION="micropython-preview-$(date +%Y%m%d)"
+    NAME="micropython-preview-$(date +%Y%m%d)"
+    COMMIT=$(git ls-remote "${URL}" HEAD | cut -f 1)
+    REVISION="micropython-preview-${COMMIT}"
 else
-    REVISION="micropython-${VERSION}"
+    NAME="micropython-${VERSION}"
+    REVISION="${NAME}"
 fi;
 
-FULLNAME="${REVISION}.tar.xz"
+FULLNAME="${NAME}.tar.xz"
 OUTPUT="$2/${FULLNAME}"
 SCRIPT_DIR="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 
-DEST="/opt/compiler-explorer/${REVISION}"
+DEST="/opt/compiler-explorer/${NAME}"
 
 initialise "${REVISION}" "${OUTPUT}" "${LAST_REVISION}"
 
 if [[ $VERSION == 'preview' ]]; then
     git clone --depth 1 "${URL}" "${REPO}"
+    git -C "${REPO}" fetch --depth 1 origin "${COMMIT}"
+    git -C "${REPO}" checkout --quiet "${COMMIT}"
 else
     git clone --depth 1 "${URL}" -b "v${VERSION}" "${REPO}"
 fi;
@@ -66,4 +71,4 @@ cp "${REPO}/py/makeqstrdata.py" "${DEST}/py/makeqstrdata.py"
 cp $(ldd "${DEST}/bin/mpy-cross" "${DEST}/bin/micropython" | grep -E  '=> /' | grep -Ev 'lib(pthread|c|dl|rt|m).so' | awk '{print $3}') "${DEST}/lib"
 patchelf --set-rpath '$ORIGIN/../lib' "${DEST}/bin/mpy-cross" "${DEST}/bin/micropython"
 
-complete "${DEST}" "${REVISION}" "${OUTPUT}"
+complete "${DEST}" "${NAME}" "${OUTPUT}"
