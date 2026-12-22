@@ -44,6 +44,11 @@ OUTPUT=$(realpath "${OUTPUT}")
 git clone --depth 1 --single-branch -b "${BRANCH}" "${URL}"
 cd mrustc
 
+# mrustc needs a newer libstdc++ than the system one. Link it statically, as minicargo and mrustc
+# also run during this build, where the newer shared library isn't on the library path.
+export CXX=/opt/compiler-explorer/gcc-12.1.0/bin/g++
+export LINKFLAGS_EXTRA="-static-libstdc++ -static-libgcc"
+
 # build mrustc
 make RUSTCSRC
 

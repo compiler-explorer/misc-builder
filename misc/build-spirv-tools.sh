@@ -52,12 +52,15 @@ pushd SPIRV-Tools
 
 ./utils/git-sync-deps
 
-mkdir build
-cmake -S . -B build -G "Unix Makefiles"
+# git-sync-deps checks out Chromium's build files, which CMake doesn't need, into build/
+rm -rf build
+# The tests don't build with this image's GCC 9, and it gives warnings that are errors by default
+cmake -S . -B build -G "Unix Makefiles" -DSPIRV_SKIP_TESTS=ON -DSPIRV_WERROR=OFF
 cmake --build build --parallel $(nproc)
 
 export XZ_DEFAULTS="-T 0"
-tar Jcf "${OUTPUT}" --transform "s,^./,./${FULLNAME}/," ./
+# The site only uses the binaries in build/tools. The rest is gigabytes of sources and objects.
+tar Jcf "${OUTPUT}" --exclude=CMakeFiles --transform "s,^./,./${FULLNAME}/," ./LICENSE ./build/tools
 
 if [[ -n "${S3OUTPUT}" ]]; then
     aws s3 cp "${OUTPUT}" "${S3OUTPUT}"
