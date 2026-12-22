@@ -31,7 +31,7 @@ RUN cd /tmp && \
 RUN mkdir -p /opt/compiler-explorer
 
 # Add github public key to known_hosts, to enable interaction-less clone
-RUN mkdir /root/.ssh \
+RUN mkdir -p /root/.ssh \
     && touch /root/.ssh/known_hosts \
     && ssh-keyscan github.com >> /root/.ssh/known_hosts
 RUN git clone https://github.com/compiler-explorer/infra /opt/compiler-explorer/infra
