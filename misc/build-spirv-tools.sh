@@ -54,8 +54,7 @@ pushd SPIRV-Tools
 
 # git-sync-deps checks out Chromium's build files, which CMake doesn't need, into build/
 rm -rf build
-# The tests don't build with this image's GCC 9, and it gives warnings that are errors by default
-cmake -S . -B build -G "Unix Makefiles" -DSPIRV_SKIP_TESTS=ON -DSPIRV_WERROR=OFF
+cmake -S . -B build -G "Unix Makefiles" -DSPIRV_SKIP_TESTS=ON
 cmake --build build --parallel $(nproc)
 
 export XZ_DEFAULTS="-T 0"
