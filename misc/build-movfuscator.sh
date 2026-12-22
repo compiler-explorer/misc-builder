@@ -117,7 +117,10 @@ XXX
 
 git apply 1.patch
 
-./build.sh
+# The patched driver needs this, and build.sh runs it to compile the runtime library.
+export MOVBUILDDIR="${DIR}/build"
+# build.sh ignores errors by default, which would give us a compiler with no runtime library.
+sh -e build.sh
 
 mkdir -p "${PREFIX}"
 mv build "${PREFIX}/build"

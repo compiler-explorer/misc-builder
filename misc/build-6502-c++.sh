@@ -21,7 +21,7 @@ LAST_REVISION="${3:-}"
 
 initialise "${REVISION}" "${OUTPUT}" "${LAST_REVISION}"
 
-pip3 install conan==1.59.0
+pip3 install --break-system-packages conan==1.66.0
 
 PREFIX=$(pwd)/prefix
 DIR=$(pwd)/6502-c++

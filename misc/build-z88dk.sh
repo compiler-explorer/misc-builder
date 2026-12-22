@@ -22,7 +22,7 @@ LAST_REVISION="${3:-}"
 
 initialise "${REVISION}" "${OUTPUT}" "${LAST_REVISION}"
 
-pip3 install conan==1.59.0
+pip3 install --break-system-packages conan==1.66.0
 
 PREFIX=$(pwd)/prefix
 DIR=$(pwd)/z88dk
@@ -36,7 +36,7 @@ git clone --branch ${BRANCH} --depth 1 --recursive ${URL} ${DIR}
 cd ${DIR}
 
 echo -e "[requires]\nboost/1.79.0\n[generators]\npkg_config\n" > ./conanfile.txt
-conan install .
+conan install . --build=missing -o boost:header_only=True
 ls -l
 export PKG_CONFIG_PATH=/usr/lib/pkgconfig:${DIR}
 export CXXFLAGS=$(pkg-config boost --cflags)

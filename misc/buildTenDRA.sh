@@ -2,6 +2,9 @@
 
 set -ex
 
+# TenDRA needs to know the C library it builds against, and only knows glibc up to 2.32. This image has
+# glibc 2.39, so this script fails until TenDRA supports that. It built on Ubuntu 20.04 (glibc 2.31).
+
 URL=https://github.com/tendra/tendra.git
 
 VERSION=$1
