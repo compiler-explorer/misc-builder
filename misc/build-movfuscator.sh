@@ -122,6 +122,14 @@ export MOVBUILDDIR="${DIR}/build"
 # build.sh ignores errors by default, which would give us a compiler with no runtime library.
 sh -e build.sh
 
+# build/gcc links to this image's GCC. Copy the parts movfuscator uses instead, as the machines that run
+# it don't have the 32-bit libgcc.
+GCC_DIR=$(readlink -f build/gcc)
+rm build/gcc
+mkdir -p build/gcc/32
+cp -r "${GCC_DIR}/include" build/gcc/
+cp "${GCC_DIR}/32/libgcc.a" build/gcc/32/
+
 mkdir -p "${PREFIX}"
 mv build "${PREFIX}/build"
 
